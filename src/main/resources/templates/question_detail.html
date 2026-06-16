@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+
+<section class="container my-5" style="max-width: 900px;">
+
+    <div class="card shadow-sm border-0 rounded-3 mb-4">
+        <div class="card-body p-4 p-md-5">
+            
+            <div class="mb-4">
+                <span class="badge bg-primary-subtle text-primary mb-2 px-2 py-1 rounded-1 fw-semibold">질문</span>
+                <h3 class="fw-bold text-dark mb-3" th:text="${question.subject}"></h3>
+                
+                <div class="d-flex justify-content-between align-items-center text-muted small pb-3 border-bottom opacity-75">
+                    <div>
+                        <i class="bi bi-clock me-1"></i>
+                        <span th:text="${#temporals.format(question.createDate, 'yyyy-MM-dd HH:mm')}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-text text-dark lh-base fs-5 mb-5" 
+                 style="white-space: pre-line; min-height: 150px;" 
+                 th:text="${question.content}">
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top text-secondary">
+                <div>
+                    <a th:href="@{|/question/modify/${question.id}|}" class="btn btn-light btn-sm px-3 py-1.5 border fw-medium rounded-2 me-1">
+                        <i class="bi bi-pencil me-1"></i> 수정
+                    </a>
+                    <a th:href="@{|/question/delete/${question.id}|}" class="btn btn-outline-danger btn-sm px-3 py-1.5 fw-medium rounded-2" 
+                       onclick="return confirm('정말 삭제하시겠습니까?');">
+                        <i class="bi bi-trash me-1"></i> 삭제
+                    </a>
+                </div>
+                
+                <a th:href="@{/question/list}" class="btn btn-secondary btn-sm px-3 py-1.5 fw-medium rounded-2">
+                    <i class="bi bi-list me-1"></i> 목록으로
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center my-4 ps-2">
+        <h5 class="fw-bold text-dark mb-0" th:text="|💬 ${#lists.size(question.answerList)}개의 댓글|"></h5>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 mb-3 bg-light-subtle" th:each="answer : ${question.answerList}">
+        <div class="card-body p-4">
+            
+            <div class="card-text text-dark mb-3" 
+                 style="white-space: pre-line;" 
+                 th:text="${answer.content}">
+            </div>
+
+            <div class="d-flex justify-content-end align-items-center text-muted small">
+                <div>
+                    <i class="bi bi-clock-history me-1"></i>
+                    <span th:text="${#temporals.format(answer.createDate, 'yyyy-MM-dd HH:mm')}"></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(question.answerList)}" class="text-center text-muted py-4 mb-4 bg-white rounded-3 border border-dashed">
+        아직 등록된 댓글이 없습니다. 첫 번째 댓글을 남겨보세요!
+    </div>
+
+    <form th:action="@{|/answer/create/${question.id}|}" method="post" class="mt-4">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-4">
+                <label for="content" class="form-label fw-semibold text-secondary mb-2">
+                    <i class="bi bi-reply me-1"></i> 댓글 작성하기
+                </label>
+                <textarea name="content" id="content" rows="4" 
+                          class="form-control border-2 rounded-2" 
+                          placeholder="신중하고 따뜻한 답변을 작성해 주세요." required 
+                          style="resize: none;"></textarea>
+                
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold rounded-2 shadow-sm">
+                        댓글 등록
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</section>
+
+</html>

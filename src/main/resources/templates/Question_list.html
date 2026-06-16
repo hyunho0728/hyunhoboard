@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+
+<section class="container my-5" style="max-width: 1000px;">
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-4 p-md-5">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold text-dark mb-1">📋 게시글 목록</h3>
+                    <p class="text-muted small mb-0">다양한 사람들의 게시글을 확인해 보세요.</p>
+                </div>
+                <a th:href="@{/question/create}" class="btn btn-primary px-4 py-2 fw-semibold rounded-2 shadow-sm">
+                    <i class="bi bi-plus-lg me-1"></i> 게시글 등록하기
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-secondary border-bottom-2">
+                        <tr>
+                            <th scope="col" class="text-center py-3" style="width: 10%;">번호</th>
+                            <th scope="col" class="py-3" style="width: 65%;">제목</th>
+                            <th scope="col" class="text-center py-3" style="width: 25%;">작성일시</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-dark">
+                        <tr th:each="question, loop : ${questionList}" class="border-bottom-1">
+                            <td class="text-center text-muted py-3" th:text="${loop.count}"></td>
+                            
+                            <td class="py-3">
+                                <a th:href="@{|/question/detail/${question.id}|}"
+                                   th:text="${question.subject}"
+                                   class="text-decoration-none text-dark fw-medium d-block text-truncate"></a>
+                            </td>
+                            
+                            <td class="text-center text-muted small py-3" 
+                                th:text="${#temporals.format(question.createDate, 'yyyy-MM-dd HH:mm')}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(questionList)}">
+                            <td colspan="3" class="text-center text-muted py-5">
+                                <i class="bi bi-inbox display-6 d-block mb-2 text-secondary opacity-50"></i>
+                                등록된 게시글이 없습니다.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</html>
